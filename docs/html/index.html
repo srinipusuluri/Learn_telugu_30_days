@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telugu Learning Portal 🌟</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<style>
+  :root {
+    --primary: #FF6B35;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --bg: #FFF9F0;
+    --card: #FFFFFF;
+    --text: #2C3E50;
+    --success: #27AE60;
+    --error: #E74C3C;
+    --purple: #9B59B6;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #FF8C42);
+    color: white;
+    padding: 16px 24px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+  }
+  header h1 { font-size: 1.8rem; }
+  header p { font-size: 0.95rem; opacity: 0.9; margin-top: 4px; }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav button {
+    padding: 10px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 30px;
+    background: white;
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav button.active, nav button:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  .page { display: none; padding: 20px 16px; max-width: 900px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* HOME */
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    color: white;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .hero .telugu-big { font-size: 5rem; line-height: 1.2; }
+  .hero h2 { font-size: 1.6rem; margin: 8px 0 4px; }
+  .hero p { opacity: 0.9; font-size: 1.05rem; }
+
+  .progress-bar-wrap {
+    background: #eee;
+    border-radius: 20px;
+    height: 18px;
+    margin: 12px 0 6px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), #27AE60);
+    border-radius: 20px;
+    transition: width 0.5s;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 120px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--primary); }
+  .stat-card .label { font-size: 0.85rem; color: #666; }
+
+  .alphabet-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .letter-tile {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 2px solid transparent;
+  }
+  .letter-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    border-color: var(--secondary);
+  }
+  .letter-tile .tel { font-size: 1.8rem; color: var(--purple); }
+  .letter-tile .eng { font-size: 0.7rem; color: #666; margin-top: 2px; }
+  .letter-tile .hint { font-size: 0.65rem; color: var(--secondary); font-weight: 600; }
+
+  /* DAYS PLAN */
+  .week-header {
+    background: linear-gradient(135deg, var(--secondary), #27AE60);
+    color: white;
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .day-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .day-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .day-card.completed { border-color: var(--success); background: #F0FFF4; }
+  .day-card.locked { opacity: 0.55; cursor: default; }
+  .day-card .day-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .day-card .day-title { font-size: 1rem; font-weight: 600; margin: 4px 0; }
+  .day-card .day-type {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .type-alphabet { background: #EBF5FB; color: #2980B9; }
+  .type-words    { background: #FDFEFE; color: #7D3C98; border: 1px solid #9B59B6; }
+  .type-sentence { background: #EAFAF1; color: #1E8449; }
+  .type-review   { background: #FEF9E7; color: #B7950B; }
+  .check-icon {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 1.3rem;
+    color: var(--success);
+  }
+
+  /* LESSON VIEW */
+  .lesson-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .btn-back {
+    padding: 8px 18px;
+    background: #eee;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .btn-back:hover { background: #ddd; }
+  .lesson-title { font-size: 1.4rem; font-weight: 800; color: var(--purple); }
+
+  .lesson-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .lesson-section h3 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+  }
+  .alpha-card {
+    background: linear-gradient(135deg, #f8f9ff, #eef0ff);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+    border: 2px solid #e0e4ff;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .alpha-card:hover { border-color: var(--purple); transform: scale(1.04); }
+  .alpha-card .t { font-size: 2.2rem; color: var(--purple); }
+  .alpha-card .e { font-size: 1rem; font-weight: 700; color: #555; }
+  .alpha-card .s { font-size: 0.75rem; color: var(--secondary); font-style: italic; }
+
+  .words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .word-card {
+    background: white;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .word-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
+  .word-card .emoji { font-size: 2rem; }
+  .word-card .tw { font-size: 1.6rem; color: var(--purple); margin: 4px 0; }
+  .word-card .ew { font-size: 0.85rem; color: #555; }
+  .word-card .tl { font-size: 0.75rem; color: var(--secondary); font-weight: 600; }
+
+  .sentence-list { display: flex; flex-direction: column; gap: 12px; }
+  .sent-card {
+    background: #F8F9FF;
+    border-left: 4px solid var(--purple);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .sent-card .ts { font-size: 1.3rem; color: var(--purple); margin-bottom: 4px; }
+  .sent-card .tr { font-size: 0.85rem; color: var(--secondary); font-weight: 600; }
+  .sent-card .en { font-size: 0.9rem; color: #555; margin-top: 2px; }
+
+  .btn-complete {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--success), #1abc9c);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn-complete:hover { opacity: 0.9; }
+  .btn-complete:disabled { background: #aaa; cursor: default; }
+
+  /* QUIZ */
+  .quiz-intro {
+    text-align: center;
+    padding: 32px 16px;
+  }
+  .quiz-intro .big-emoji { font-size: 4rem; }
+  .quiz-intro h2 { font-size: 1.6rem; margin: 12px 0 8px; }
+  .quiz-intro p { color: #666; margin-bottom: 20px; }
+  .btn-start-quiz {
+    padding: 14px 40px;
+    background: linear-gradient(135deg, var(--primary), #FF8C42);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255,107,53,0.4);
+    transition: transform 0.15s;
+  }
+  .btn-start-quiz:hover { transform: scale(1.04); }
+
+  .quiz-select-day {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .quiz-day-btn {
+    padding: 12px 8px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .quiz-day-btn:hover, .quiz-day-btn.selected {
+    border-color: var(--primary);
+    background: #FFF0EB;
+    color: var(--primary);
+  }
+  .quiz-day-btn.has-score::after {
+    content: ' ⭐';
+    font-size: 0.7rem;
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+  }
+  .q-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .q-dots { display: flex; gap: 6px; }
+  .q-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #eee;
+  }
+  .q-dot.done { background: var(--success); }
+  .q-dot.current { background: var(--primary); }
+  .q-num { font-size: 0.85rem; color: #999; }
+
+  .question-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .question-telugu {
+    font-size: 2.5rem;
+    color: var(--purple);
+    text-align: center;
+    padding: 12px;
+    background: #F8F5FF;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .choice-btn {
+    padding: 16px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    min-height: 60px;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--secondary);
+    background: #F0FFFE;
+  }
+  .choice-btn.correct { border-color: var(--success); background: #EAFAF1; color: var(--success); }
+  .choice-btn.wrong   { border-color: var(--error); background: #FDEDEC; color: var(--error); }
+
+  .feedback-box {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-top: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+  }
+  .feedback-box.correct { background: #EAFAF1; color: var(--success); display: block; }
+  .feedback-box.wrong   { background: #FDEDEC; color: var(--error); display: block; }
+
+  .btn-next {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 14px;
+    display: none;
+    transition: opacity 0.2s;
+  }
+  .btn-next:hover { opacity: 0.9; }
+
+  /* RESULT */
+  .result-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .result-emoji { font-size: 5rem; }
+  .result-score { font-size: 3rem; font-weight: 900; color: var(--primary); margin: 8px 0; }
+  .result-msg { font-size: 1.2rem; margin-bottom: 20px; }
+  .stars { font-size: 2rem; letter-spacing: 4px; margin-bottom: 16px; }
+  .btn-retry {
+    padding: 12px 32px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+    transition: opacity 0.2s;
+  }
+  .btn-retry:hover { opacity: 0.85; }
+
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2C3E50;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.4rem; }
+    .hero .telugu-big { font-size: 3.5rem; }
+    .choices { grid-template-columns: 1fr; }
+    nav button { padding: 8px 14px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌟 Telugu Learning Portal</h1>
+  <p>Learn Telugu Letters, Words &amp; Sentences — Fun for Kids!</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home')">🏠 Home</button>
+  <button onclick="showPage('plan')">📅 30-Day Plan</button>
+  <button onclick="showPage('lesson')">📖 Lessons</button>
+  <button onclick="showPage('quiz')">🎯 Quiz</button>
+</nav>
+
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="telugu-big">అ ఆ ఇ</div>
+    <h2>నమస్కారం! Hello!</h2>
+    <p>Let's learn Telugu together! 30 days, one step at a time.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="num" id="stat-days">0</div>
+      <div class="label">Days Done</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="stat-quizzes">0</div>
+      <div class="label">Quizzes Taken</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="stat-streak">⭐0</div>
+      <div class="label">Best Score</div>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:var(--radius);padding:16px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
+    <div style="font-size:0.9rem;color:#666;margin-bottom:6px;">Your Progress — <span id="prog-label">0 / 30 days</span></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="prog-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="section-title">Telugu Vowels (అచ్చులు) — Tap any letter!</div>
+  <div class="alphabet-preview" id="home-vowels"></div>
+
+  <div class="section-title" style="margin-top:10px">Quick Start Today</div>
+  <div id="next-day-card"></div>
+</div>
+
+<!-- 30-DAY PLAN -->
+<div id="page-plan" class="page">
+  <div id="plan-content"></div>
+</div>
+
+<!-- LESSONS -->
+<div id="page-lesson" class="page">
+  <div id="lesson-list-view">
+    <div class="section-title">📖 All Lessons</div>
+    <div class="days-grid" id="lesson-list-grid"></div>
+  </div>
+  <div id="lesson-detail-view" style="display:none"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="page">
+  <div id="quiz-intro-view">
+    <div class="quiz-intro">
+      <div class="big-emoji">🎯</div>
+      <h2>Quiz Time!</h2>
+      <p>Test what you've learned. Choose a day to quiz on:</p>
+    </div>
+    <div class="section-title">Choose a Day</div>
+    <div class="quiz-select-day" id="quiz-day-buttons"></div>
+    <button class="btn-start-quiz" id="btn-start-quiz" onclick="startQuiz()">Start Quiz! 🚀</button>
+  </div>
+  <div id="quiz-question-view" style="display:none"></div>
+  <div id="quiz-result-view" style="display:none"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────── DATA ───────────────
+
+const VOWELS = [
+  { t:'అ', e:'a', s:'as in "amma" (mom)' },
+  { t:'ఆ', e:'aa', s:'as in "aaha"' },
+  { t:'ఇ', e:'i', s:'as in "ill"' },
+  { t:'ఈ', e:'ii', s:'as in "eel"' },
+  { t:'ఉ', e:'u', s:'as in "put"' },
+  { t:'ఊ', e:'uu', s:'as in "tool"' },
+  { t:'ఎ', e:'e', s:'as in "egg"' },
+  { t:'ఏ', e:'ee', s:'as in "eight"' },
+  { t:'ఐ', e:'ai', s:'as in "aisle"' },
+  { t:'ఒ', e:'o', s:'as in "orange"' },
+  { t:'ఓ', e:'oo', s:'as in "boat"' },
+  { t:'ఔ', e:'au', s:'as in "owl"' },
+  { t:'అం', e:'am', s:'nasal vowel' },
+  { t:'అః', e:'ah', s:'aspirate' },
+];
+
+const CONSONANTS = [
+  { t:'క', e:'ka', s:'as in "kite"' },
+  { t:'ఖ', e:'kha', s:'aspirated k' },
+  { t:'గ', e:'ga', s:'as in "game"' },
+  { t:'ఘ', e:'gha', s:'aspirated g' },
+  { t:'చ', e:'cha', s:'as in "child"' },
+  { t:'ఛ', e:'chha', s:'aspirated ch' },
+  { t:'జ', e:'ja', s:'as in "jump"' },
+  { t:'ట', e:'ta', s:'retroflex t' },
+  { t:'డ', e:'da', s:'retroflex d' },
+  { t:'త', e:'tha', s:'soft t' },
+  { t:'ద', e:'dha', s:'soft d' },
+  { t:'న', e:'na', s:'as in "name"' },
+  { t:'ప', e:'pa', s:'as in "pin"' },
+  { t:'ఫ', e:'pha', s:'as in "phone"' },
+  { t:'బ', e:'ba', s:'as in "ball"' },
+  { t:'భ', e:'bha', s:'aspirated b' },
+  { t:'మ', e:'ma', s:'as in "moon"' },
+  { t:'య', e:'ya', s:'as in "yes"' },
+  { t:'ర', e:'ra', s:'as in "run"' },
+  { t:'ల', e:'la', s:'as in "love"' },
+  { t:'వ', e:'va', s:'as in "vine"' },
+  { t:'శ', e:'sha', s:'as in "show"' },
+  { t:'స', e:'sa', s:'as in "sun"' },
+  { t:'హ', e:'ha', s:'as in "hello"' },
+  { t:'ళ', e:'lla', s:'retroflex l' },
+  { t:'క్ష', e:'ksha', s:'as in "akshar"' },
+];
+
+const WORDS = [
+  { emoji:'🐄', t:'ఆవు', e:'aavu', tr:'Cow' },
+  { emoji:'🐘', t:'ఏనుగు', e:'eenugu', tr:'Elephant' },
+  { emoji:'🐯', t:'పులి', e:'puli', tr:'Tiger' },
+  { emoji:'🐦', t:'పిట్ట', e:'pitta', tr:'Bird' },
+  { emoji:'🐟', t:'చేప', e:'chepa', tr:'Fish' },
+  { emoji:'🌳', t:'చెట్టు', e:'chettu', tr:'Tree' },
+  { emoji:'🌸', t:'పువ్వు', e:'puvvu', tr:'Flower' },
+  { emoji:'💧', t:'నీళ్ళు', e:'neellu', tr:'Water' },
+  { emoji:'🔥', t:'నిప్పు', e:'nippu', tr:'Fire' },
+  { emoji:'🌙', t:'చంద్రుడు', e:'chandradu', tr:'Moon' },
+  { emoji:'☀️', t:'సూర్యుడు', e:'suryudu', tr:'Sun' },
+  { emoji:'⭐', t:'నక్షత్రం', e:'nakshatram', tr:'Star' },
+  { emoji:'🍎', t:'యాపిల్', e:'yaapil', tr:'Apple' },
+  { emoji:'🍌', t:'అరటి పండు', e:'arati pandu', tr:'Banana' },
+  { emoji:'🥭', t:'మామిడి', e:'maamidi', tr:'Mango' },
+  { emoji:'🏠', t:'ఇల్లు', e:'illu', tr:'House' },
+  { emoji:'👨‍👩‍👧', t:'కుటుంబం', e:'kutumbam', tr:'Family' },
+  { emoji:'👩', t:'అమ్మ', e:'amma', tr:'Mother' },
+  { emoji:'👨', t:'నాన్న', e:'naanna', tr:'Father' },
+  { emoji:'📚', t:'పుస్తకం', e:'pustakam', tr:'Book' },
+  { emoji:'✏️', t:'కలం', e:'kalam', tr:'Pen' },
+  { emoji:'🎒', t:'సంచి', e:'sanchi', tr:'Bag' },
+  { emoji:'🔴', t:'ఎరుపు', e:'erupu', tr:'Red' },
+  { emoji:'🔵', t:'నీలం', e:'neelam', tr:'Blue' },
+  { emoji:'🟢', t:'పచ్చ', e:'pachcha', tr:'Green' },
+  { emoji:'🟡', t:'పసుపు', e:'pasupu', tr:'Yellow' },
+  { emoji:'🟠', t:'నారింజ', e:'naarinja', tr:'Orange' },
+  { emoji:'⚪', t:'తెలుపు', e:'telupu', tr:'White' },
+  { emoji:'1️⃣', t:'ఒకటి', e:'okati', tr:'One' },
+  { emoji:'2️⃣', t:'రెండు', e:'rendu', tr:'Two' },
+  { emoji:'3️⃣', t:'మూడు', e:'muudu', tr:'Three' },
+  { emoji:'4️⃣', t:'నాలుగు', e:'naalugu', tr:'Four' },
+  { emoji:'5️⃣', t:'అయిదు', e:'ayidu', tr:'Five' },
+  { emoji:'6️⃣', t:'ఆరు', e:'aaru', tr:'Six' },
+  { emoji:'7️⃣', t:'ఏడు', e:'eedu', tr:'Seven' },
+  { emoji:'8️⃣', t:'ఎనిమిది', e:'enimidi', tr:'Eight' },
+  { emoji:'9️⃣', t:'తొమ్మిది', e:'tommidi', tr:'Nine' },
+  { emoji:'🔟', t:'పది', e:'padi', tr:'Ten' },
+];
+
+const SENTENCES = [
+  { t:'నమస్కారం!', tr:'Namaskaram!', e:'Hello! / Greetings!' },
+  { t:'నా పేరు రాము.', tr:'Naa peru Raamu.', e:'My name is Ramu.' },
+  { t:'నీ పేరు ఏమిటి?', tr:'Nee peru emiti?', e:'What is your name?' },
+  { t:'నాకు మంచిగా ఉంది.', tr:'Naaku manchigaa undi.', e:'I am doing well.' },
+  { t:'ధన్యవాదాలు!', tr:'Dhanyavaadaalu!', e:'Thank you!' },
+  { t:'ఇది ఒక పుస్తకం.', tr:'Idi oka pustakam.', e:'This is a book.' },
+  { t:'అది ఒక పిల్లి.', tr:'Adi oka pilli.', e:'That is a cat.' },
+  { t:'నేను తెలుగు నేర్చుకుంటున్నాను.', tr:'Neenu Telugu nerchukuntunaanu.', e:'I am learning Telugu.' },
+  { t:'అమ్మ అన్నం వండింది.', tr:'Amma annam vandindi.', e:'Mom cooked rice.' },
+  { t:'నాన్న ఆఫీసుకు వెళ్ళారు.', tr:'Naanna oofeesu ku vellaru.', e:'Dad went to the office.' },
+  { t:'ఆకాశం నీలంగా ఉంది.', tr:'Aakaasham neelangaa undi.', e:'The sky is blue.' },
+  { t:'పువ్వు చాలా అందంగా ఉంది.', tr:'Puvvu chaala andangaa undi.', e:'The flower is very beautiful.' },
+  { t:'నాకు మామిడి ఇష్టం.', tr:'Naaku maamidi ishtam.', e:'I like mangoes.' },
+  { t:'పిల్లులు అరుస్తాయి.', tr:'Pillulu arustaayi.', e:'Cats meow.' },
+  { t:'చంద్రుడు రాత్రి వస్తాడు.', tr:'Chandradu raatri vastaadu.', e:'The moon comes at night.' },
+  { t:'మన దేశం భారతదేశం.', tr:'Mana desam Bhaarathadesam.', e:'Our country is India.' },
+];
+
+// ─────────────── 30 DAY PLAN ───────────────
+
+const DAYS = [
+  // Week 1 – Vowels
+  { day:1,  title:'Vowels: అ, ఆ, ఇ, ఈ',    type:'alphabet', content: VOWELS.slice(0,4)  },
+  { day:2,  title:'Vowels: ఉ, ఊ, ఎ, ఏ',    type:'alphabet', content: VOWELS.slice(4,8)  },
+  { day:3,  title:'Vowels: ఐ, ఒ, ఓ, ఔ',    type:'alphabet', content: VOWELS.slice(8,12) },
+  { day:4,  title:'All Vowels Review',       type:'review',   content: VOWELS             },
+  { day:5,  title:'Words with Vowels',       type:'words',    content: WORDS.slice(0,6)   },
+  { day:6,  title:'Animal Words',            type:'words',    content: WORDS.slice(0,5)   },
+  { day:7,  title:'Nature Words',            type:'words',    content: WORDS.slice(5,12)  },
+  // Week 2 – Consonants set 1
+  { day:8,  title:'Consonants: క, ఖ, గ, ఘ', type:'alphabet', content: CONSONANTS.slice(0,4)  },
+  { day:9,  title:'Consonants: చ, ఛ, జ',    type:'alphabet', content: CONSONANTS.slice(4,7)  },
+  { day:10, title:'Consonants: ట, డ, త, ద', type:'alphabet', content: CONSONANTS.slice(7,11) },
+  { day:11, title:'Consonants: న, ప, ఫ, బ', type:'alphabet', content: CONSONANTS.slice(11,15)},
+  { day:12, title:'Consonants: భ, మ, య, ర', type:'alphabet', content: CONSONANTS.slice(15,19)},
+  { day:13, title:'Consonants: ల, వ, శ, స', type:'alphabet', content: CONSONANTS.slice(19,23)},
+  { day:14, title:'Consonants Review',       type:'review',   content: CONSONANTS            },
+  // Week 3 – Words
+  { day:15, title:'Fruit & Food Words',      type:'words',    content: WORDS.slice(12,17)    },
+  { day:16, title:'Family Words',            type:'words',    content: WORDS.slice(17,22)    },
+  { day:17, title:'Colors in Telugu',        type:'words',    content: WORDS.slice(22,28)    },
+  { day:18, title:'Numbers 1–5',             type:'words',    content: WORDS.slice(28,33)    },
+  { day:19, title:'Numbers 6–10',            type:'words',    content: WORDS.slice(33,37)    },
+  { day:20, title:'Words Big Review',        type:'review',   content: WORDS.slice(0,20)     },
+  { day:21, title:'Greetings & My Name',     type:'sentence', content: SENTENCES.slice(0,4)  },
+  // Week 4 – Sentences
+  { day:22, title:'Thank You & Polite Words',type:'sentence', content: SENTENCES.slice(3,7)  },
+  { day:23, title:'Describing Things',       type:'sentence', content: SENTENCES.slice(5,10) },
+  { day:24, title:'Family Sentences',        type:'sentence', content: SENTENCES.slice(8,12) },
+  { day:25, title:'Nature Sentences',        type:'sentence', content: SENTENCES.slice(10,14)},
+  { day:26, title:'Fun Sentences',           type:'sentence', content: SENTENCES.slice(12,16)},
+  { day:27, title:'Read & Understand',       type:'sentence', content: SENTENCES             },
+  { day:28, title:'All Letters Grand Review',type:'review',   content: [...VOWELS, ...CONSONANTS.slice(0,12)] },
+  { day:29, title:'All Words Grand Review',  type:'review',   content: WORDS                 },
+  { day:30, title:'Grand Finale! 🎉',        type:'review',   content: SENTENCES             },
+];
+
+// ─────────────── STATE ───────────────
+
+const STORAGE_KEY = 'telugu_progress_v2';
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { completedDays: [], quizScores: {} }; }
+  catch { return { completedDays: [], quizScores: {} }; }
+}
+function saveProgress(p) { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
+
+let progress = loadProgress();
+let selectedQuizDay = null;
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let answered = false;
+
+// ─────────────── NAV ───────────────
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const nav = document.querySelectorAll('nav button');
+  const idx = ['home','plan','lesson','quiz'].indexOf(id);
+  if (idx >= 0) nav[idx].classList.add('active');
+  if (id === 'home') renderHome();
+  if (id === 'plan') renderPlan();
+  if (id === 'lesson') renderLessonList();
+  if (id === 'quiz') renderQuizIntro();
+}
+
+// ─────────────── HOME ───────────────
+
+function renderHome() {
+  progress = loadProgress();
+  const done = progress.completedDays.length;
+  const scores = Object.values(progress.quizScores);
+  document.getElementById('stat-days').textContent = done;
+  document.getElementById('stat-quizzes').textContent = scores.length;
+  const best = scores.length ? Math.max(...scores) : 0;
+  document.getElementById('stat-streak').textContent = '⭐' + (best || 0) + '%';
+  const pct = Math.round((done / 30) * 100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = done + ' / 30 days';
+
+  // Vowels preview
+  const vDiv = document.getElementById('home-vowels');
+  vDiv.innerHTML = VOWELS.map(v => `
+    <div class="letter-tile" onclick="showToast('${v.t} = ${v.e} — ${v.s}')">
+      <div class="tel">${v.t}</div>
+      <div class="eng">${v.e}</div>
+      <div class="hint">${v.s.split(' ')[0]}</div>
+    </div>
+  `).join('');
+
+  // Next day card
+  const nextDay = DAYS.find(d => !progress.completedDays.includes(d.day)) || DAYS[DAYS.length - 1];
+  document.getElementById('next-day-card').innerHTML = `
+    <div class="day-card" onclick="openLesson(${nextDay.day})" style="border:2px solid var(--primary);cursor:pointer;">
+      <div class="day-num">Day ${nextDay.day}</div>
+      <div class="day-title">${nextDay.title}</div>
+      <span class="day-type type-${nextDay.type}">${nextDay.type}</span>
+      <div style="margin-top:10px;font-size:0.9rem;color:#888;">Tap to start today's lesson →</div>
+    </div>
+  `;
+}
+
+// ─────────────── PLAN ───────────────
+
+function renderPlan() {
+  progress = loadProgress();
+  const weeks = [[1,7],[8,14],[15,21],[22,30]];
+  const weekNames = ['Week 1 — Telugu Vowels','Week 2 — Consonants','Week 3 — Words & Numbers','Week 4 — Sentences & Review'];
+  let html = '';
+  weeks.forEach(([start, end], wi) => {
+    html += `<div class="week-header">${weekNames[wi]}</div><div class="days-grid">`;
+    for (let d = start; d <= end; d++) {
+      const day = DAYS[d - 1];
+      const done = progress.completedDays.includes(d);
+      html += `
+        <div class="day-card ${done ? 'completed' : ''}" onclick="openLesson(${d})">
+          ${done ? '<span class="check-icon">✅</span>' : ''}
+          <div class="day-num">Day ${d}</div>
+          <div class="day-title">${day.title}</div>
+          <span class="day-type type-${day.type}">${day.type}</span>
+        </div>
+      `;
+    }
+    html += '</div>';
+  });
+  document.getElementById('plan-content').innerHTML = html;
+}
+
+// ─────────────── LESSONS ───────────────
+
+function renderLessonList() {
+  progress = loadProgress();
+  let html = '';
+  DAYS.forEach(d => {
+    const done = progress.completedDays.includes(d.day);
+    html += `
+      <div class="day-card ${done ? 'completed' : ''}" onclick="openLesson(${d.day})">
+        ${done ? '<span class="check-icon">✅</span>' : ''}
+        <div class="day-num">Day ${d.day}</div>
+        <div class="day-title">${d.title}</div>
+        <span class="day-type type-${d.type}">${d.type}</span>
+      </div>
+    `;
+  });
+  document.getElementById('lesson-list-grid').innerHTML = html;
+  document.getElementById('lesson-list-view').style.display = '';
+  document.getElementById('lesson-detail-view').style.display = 'none';
+}
+
+function openLesson(dayNum) {
+  showPage('lesson');
+  progress = loadProgress();
+  const day = DAYS[dayNum - 1];
+  document.getElementById('lesson-list-view').style.display = 'none';
+
+  let contentHtml = '';
+  if (day.type === 'alphabet' || day.type === 'review') {
+    const isAlpha = day.content[0] && 's' in day.content[0];
+    if (isAlpha) {
+      contentHtml = `<div class="lesson-section"><h3>🔤 Letters to Learn</h3><div class="alphabet-grid">` +
+        day.content.map(l => `
+          <div class="alpha-card" onclick="showToast('${l.t} sounds like: ${l.s}')">
+            <div class="t">${l.t}</div>
+            <div class="e">${l.e}</div>
+            <div class="s">${l.s}</div>
+          </div>
+        `).join('') +
+      `</div></div>`;
+    } else if (day.content[0] && 'emoji' in day.content[0]) {
+      contentHtml = buildWordsHtml(day.content);
+    } else if (day.content[0] && 'tr' in day.content[0] && !('emoji' in day.content[0])) {
+      contentHtml = buildSentencesHtml(day.content);
+    }
+  } else if (day.type === 'words') {
+    contentHtml = buildWordsHtml(day.content);
+  } else if (day.type === 'sentence') {
+    contentHtml = buildSentencesHtml(day.content);
+  }
+
+  const done = progress.completedDays.includes(dayNum);
+  const detail = document.getElementById('lesson-detail-view');
+  detail.innerHTML = `
+    <div class="lesson-header">
+      <button class="btn-back" onclick="renderLessonList()">← Back</button>
+      <div class="lesson-title">Day ${dayNum}: ${day.title}</div>
+    </div>
+    ${contentHtml}
+    <div class="lesson-section" style="text-align:center;padding:16px">
+      <p style="margin-bottom:12px;color:#666;">Ready to practice? Take a quick quiz!</p>
+      <button class="btn-retry" onclick="startQuizForDay(${dayNum})">🎯 Quiz on Day ${dayNum}</button>
+    </div>
+    <button class="btn-complete" onclick="markDone(${dayNum})" ${done ? 'disabled' : ''}>
+      ${done ? '✅ Lesson Completed!' : '✅ Mark as Complete'}
+    </button>
+  `;
+  detail.style.display = '';
+}
+
+function buildWordsHtml(words) {
+  return `<div class="lesson-section"><h3>📝 Words to Learn</h3><div class="words-grid">` +
+    words.map(w => `
+      <div class="word-card" onclick="showToast('${w.t} = ${w.tr}')">
+        <div class="emoji">${w.emoji}</div>
+        <div class="tw">${w.t}</div>
+        <div class="ew">${w.tr}</div>
+        <div class="tl">${w.e}</div>
+      </div>
+    `).join('') +
+  `</div></div>`;
+}
+
+function buildSentencesHtml(sents) {
+  return `<div class="lesson-section"><h3>💬 Sentences to Read</h3><div class="sentence-list">` +
+    sents.map(s => `
+      <div class="sent-card">
+        <div class="ts">${s.t}</div>
+        <div class="tr">${s.tr}</div>
+        <div class="en">🇬🇧 ${s.e}</div>
+      </div>
+    `).join('') +
+  `</div></div>`;
+}
+
+function markDone(dayNum) {
+  if (!progress.completedDays.includes(dayNum)) {
+    progress.completedDays.push(dayNum);
+    saveProgress(progress);
+  }
+  showToast('🎉 Great job! Day ' + dayNum + ' complete!');
+  openLesson(dayNum);
+}
+
+// ─────────────── QUIZ ───────────────
+
+function renderQuizIntro() {
+  progress = loadProgress();
+  document.getElementById('quiz-intro-view').style.display = '';
+  document.getElementById('quiz-question-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+
+  let html = '';
+  DAYS.forEach(d => {
+    const score = progress.quizScores[d.day];
+    const hasScore = score !== undefined;
+    html += `
+      <button class="quiz-day-btn ${hasScore ? 'has-score' : ''} ${selectedQuizDay === d.day ? 'selected' : ''}"
+        onclick="selectQuizDay(${d.day})">
+        Day ${d.day}
+        ${hasScore ? '<br><small>' + score + '%</small>' : ''}
+      </button>
+    `;
+  });
+  document.getElementById('quiz-day-buttons').innerHTML = html;
+}
+
+function selectQuizDay(d) {
+  selectedQuizDay = d;
+  renderQuizIntro();
+}
+
+function startQuizForDay(d) {
+  selectedQuizDay = d;
+  showPage('quiz');
+  startQuiz();
+}
+
+function startQuiz() {
+  if (!selectedQuizDay) { showToast('Please choose a day first!'); return; }
+  const day = DAYS[selectedQuizDay - 1];
+  quizQuestions = buildQuestions(day);
+  quizIndex = 0;
+  quizScore = 0;
+  answered = false;
+  document.getElementById('quiz-intro-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+  showQuestion();
+}
+
+function buildQuestions(day) {
+  const Qs = [];
+  const content = day.content.slice(0, 10);
+  const isAlpha = content[0] && 's' in content[0];
+  const isWords = content[0] && 'emoji' in content[0];
+  const isSent  = !isAlpha && !isWords;
+
+  content.forEach((item, i) => {
+    if (isAlpha) {
+      // Q: What does this Telugu letter say?
+      const wrong = VOWELS.concat(CONSONANTS).filter(x => x.t !== item.t).sort(() => Math.random()-0.5).slice(0,3);
+      const choices = shuffle([item, ...wrong]);
+      Qs.push({ type:'alpha', q:`What does this letter say?`, display: item.t,
+        choices: choices.map(c => ({ label: c.e + ' (' + c.s.split(' ')[0] + ')', correct: c.t === item.t })) });
+    } else if (isWords) {
+      // Q: What is the Telugu word for ...?
+      const wrong = WORDS.filter(x => x.t !== item.t).sort(() => Math.random()-0.5).slice(0,3);
+      const choices = shuffle([item, ...wrong]);
+      Qs.push({ type:'word', q:`Which Telugu word means "${item.tr}"?`, display: item.emoji,
+        choices: choices.map(c => ({ label: c.t + ' (' + c.e + ')', correct: c.t === item.t })) });
+    } else {
+      // Q: Match English to Telugu sentence
+      const wrong = SENTENCES.filter(x => x.t !== item.t).sort(() => Math.random()-0.5).slice(0,3);
+      const choices = shuffle([item, ...wrong]);
+      Qs.push({ type:'sent', q:`What does this mean in English?`, display: item.t,
+        choices: choices.map(c => ({ label: c.e, correct: c.t === item.t })) });
+    }
+  });
+  return shuffle(Qs).slice(0, 8);
+}
+
+function shuffle(arr) { return arr.slice().sort(() => Math.random() - 0.5); }
+
+function showQuestion() {
+  if (quizIndex >= quizQuestions.length) { showResult(); return; }
+  answered = false;
+  const q = quizQuestions[quizIndex];
+  const dotsHtml = quizQuestions.map((_, i) => {
+    const cls = i < quizIndex ? 'done' : i === quizIndex ? 'current' : '';
+    return `<div class="q-dot ${cls}"></div>`;
+  }).join('');
+
+  const choicesHtml = q.choices.map((c, i) => `
+    <button class="choice-btn" data-correct="${c.correct}" onclick="answer(this)">
+      ${c.label}
+    </button>
+  `).join('');
+
+  document.getElementById('quiz-question-view').innerHTML = `
+    <div class="question-card">
+      <div class="q-progress">
+        <div class="q-dots">${dotsHtml}</div>
+        <div class="q-num">${quizIndex + 1} / ${quizQuestions.length}</div>
+      </div>
+      <div class="question-text">${q.q}</div>
+      <div class="question-telugu">${q.display}</div>
+      <div class="choices">${choicesHtml}</div>
+      <div class="feedback-box" id="feedback-box"></div>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">
+        ${quizIndex + 1 < quizQuestions.length ? 'Next Question →' : 'See My Score! 🏆'}
+      </button>
+    </div>
+  `;
+  document.getElementById('quiz-question-view').style.display = '';
+}
+
+function answer(btn) {
+  if (answered) return;
+  answered = true;
+  const correct = btn.dataset.correct === 'true';
+  if (correct) quizScore++;
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) {
+    document.querySelectorAll('.choice-btn').forEach(b => {
+      if (b.dataset.correct === 'true') b.classList.add('correct');
+    });
+  }
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedback-box');
+  if (correct) {
+    fb.className = 'feedback-box correct';
+    fb.textContent = ['🌟 Excellent!','🎉 You got it!','✅ Perfect!','👏 Awesome!'][Math.floor(Math.random()*4)];
+  } else {
+    fb.className = 'feedback-box wrong';
+    fb.textContent = "Not quite — check the green answer and try again next time! 💪";
+  }
+  document.getElementById('btn-next').style.display = 'block';
+}
+
+function nextQuestion() {
+  quizIndex++;
+  showQuestion();
+}
+
+function showResult() {
+  const total = quizQuestions.length;
+  const pct = Math.round((quizScore / total) * 100);
+  progress.quizScores[selectedQuizDay] = pct;
+  saveProgress(progress);
+
+  const stars = pct >= 80 ? '⭐⭐⭐' : pct >= 50 ? '⭐⭐' : '⭐';
+  const emoji = pct >= 80 ? '🏆' : pct >= 50 ? '😊' : '💪';
+  const msg = pct >= 80 ? "Outstanding! You're a Telugu star!" :
+              pct >= 50 ? "Great effort! Keep practicing!" :
+                          "Don't worry — practice makes perfect!";
+
+  document.getElementById('quiz-question-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = '';
+  document.getElementById('quiz-result-view').innerHTML = `
+    <div class="result-card">
+      <div class="result-emoji">${emoji}</div>
+      <div class="stars">${stars}</div>
+      <div class="result-score">${pct}%</div>
+      <div style="font-size:1rem;color:#666;margin-bottom:4px;">${quizScore} out of ${total} correct</div>
+      <div class="result-msg">${msg}</div>
+      <button class="btn-retry" onclick="startQuiz()">🔄 Try Again</button>
+      <button class="btn-retry" onclick="renderQuizIntro()">📋 Choose Another Day</button>
+      <button class="btn-retry" onclick="openLesson(${selectedQuizDay})">📖 Review Lesson</button>
+    </div>
+  `;
+}
+
+// ─────────────── TOAST ───────────────
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─────────────── INIT ───────────────
+
+renderHome();
+</script>
+</body>
+</html>
